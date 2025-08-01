@@ -61,6 +61,24 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     emailjs.init("F55VGS2_54MMBBuhT"); // Substitua pelo seu User ID
 })();
 
+// Seletor do formulário
+const contactForm = document.getElementById('form-group');
+
+// Envio do formulário
+contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Envia o formulário usando EmailJS
+    emailjs.sendForm("service_685ndrd", "template_fnhx4ik", contactForm)
+        .then(function(response) {
+            alert("Obrigado! Sua mensagem foi enviada com sucesso.");
+            contactForm.reset(); // Limpa o formulário
+        }, function(error) {
+            console.error("Erro ao enviar:", error); // Logar o erro no console
+            alert("Houve um erro ao enviar sua mensagem. Tente novamente.");
+        });
+});
+
 // Alternando a visibilidade do menu de hambúrguer
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 
